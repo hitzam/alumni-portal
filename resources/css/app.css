@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* HIMAFORKA maroon theme (from the approved mockup) */
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
+
+    --color-brand-50: #FDF0F0;
+    --color-brand-100: #FADCDC;
+    --color-brand-200: #F7E6E6;
+    --color-brand-300: #E9A5AD;
+    --color-brand-400: #FBC4C4;
+    --color-brand-600: #A61B29;
+    --color-brand-700: #8A1522;
+    --color-brand-800: #7A1220;
+    --color-brand-900: #5E0E19;
+    --color-brand-950: #4A0B14;
+    --color-ink: #1C1917;
+    --color-page: #F7F8FA;
+}
+
+@layer base {
+    body {
+        @apply bg-page text-ink font-sans antialiased;
+    }
+
+    h1, h2, h3 {
+        @apply font-display;
+    }
+
+    a {
+        @apply text-brand-600 hover:text-brand-900;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6;
+    }
+
+    .card {
+        @apply rounded-xl border border-slate-200 bg-white;
+    }
+
+    .chip {
+        @apply inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700;
+    }
+
+    .chip-pending { @apply bg-amber-100 text-amber-800; }
+    .chip-approved { @apply bg-green-100 text-green-800; }
+    .chip-rejected { @apply bg-red-100 text-red-800; }
+
+    .btn {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-4 text-[15px] font-semibold no-underline transition disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply bg-brand-600 text-white hover:bg-brand-700 hover:text-white;
+    }
+
+    .btn-secondary {
+        @apply border-slate-300 bg-white text-ink hover:bg-slate-50 hover:text-ink;
+    }
+
+    .btn-link {
+        @apply inline-flex min-h-8 cursor-pointer items-center rounded px-2 text-[13px] font-medium text-slate-700 hover:bg-slate-100 hover:text-ink;
+    }
+
+    .nav-link {
+        @apply rounded-lg px-3.5 py-3 text-base font-medium text-slate-700 no-underline hover:bg-slate-100 hover:text-ink;
+    }
+
+    .nav-link.active {
+        @apply bg-brand-50 text-brand-600;
+    }
+
+    .field {
+        @apply flex flex-col gap-1.5 text-[13px] font-semibold text-slate-700;
+    }
+
+    .input {
+        @apply min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-[15px] font-normal text-ink focus:border-brand-600 focus:outline-2 focus:outline-brand-100;
+    }
+
+    textarea.input {
+        @apply py-3 leading-relaxed;
+    }
+
+    .error {
+        @apply text-[13px] font-medium text-red-700;
+    }
+
+    .muted {
+        @apply text-slate-600;
+    }
+
+    .avatar {
+        @apply flex flex-none items-center justify-center rounded-full bg-brand-200 font-bold text-brand-700;
+    }
+
+    .mention {
+        @apply rounded bg-brand-50 px-0.5 font-semibold text-brand-600 no-underline;
+    }
+
+    /* Sanitised user / admin HTML */
+    .prose-content {
+        @apply text-[15px] leading-relaxed break-words;
+    }
+
+    .prose-content p { @apply my-3 first:mt-0 last:mb-0; }
+    .prose-content ul { @apply my-3 list-disc pl-6; }
+    .prose-content ol { @apply my-3 list-decimal pl-6; }
+    .prose-content blockquote { @apply my-3 border-l-4 border-slate-200 pl-4 text-slate-600; }
+    .prose-content pre { @apply my-3 overflow-x-auto rounded-lg bg-slate-100 p-3 text-sm; }
+    .prose-content code { @apply rounded bg-slate-100 px-1 text-sm; }
+    .prose-content h2 { @apply mt-6 mb-2 text-xl font-bold; }
+    .prose-content h3 { @apply mt-5 mb-2 text-lg font-bold; }
+    .prose-content img { @apply my-4 h-auto max-w-full rounded-lg; }
+    .prose-content hr { @apply my-6 border-slate-200; }
+}

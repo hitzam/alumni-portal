@@ -64,6 +64,7 @@ services:
     image: axllent/mailpit:latest
     ports:
       - "${MAILPIT_PORT:-8025}:8025"
+      - "${MAILPIT_SMTP_PORT:-1025}:1025" # SMTP, for PHP running on the host
 
   node:
     image: node:22-alpine

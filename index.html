@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A place for alumni to connect, share updates, and discover opportunities.">
+  <title>Alumni Portal</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home"><span class="brand-mark">A</span><span>Alumni<span class="brand-accent">Portal</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#directory">Directory</a><a href="#updates">Updates</a><a href="#community">Community</a><a href="#jobs">Jobs</a>
+      </nav>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="shell hero-inner">
+        <p class="eyebrow">YOUR COMMUNITY, ALWAYS</p>
+        <h1>Once connected,<br><em>always connected.</em></h1>
+        <p class="hero-copy">A space to find familiar faces, celebrate milestones, and open doors for one another.</p>
+        <div class="hero-actions"><a class="button button-light" href="#directory">Explore the directory <span aria-hidden="true">→</span></a><a class="hero-link" href="#community">Join the conversation ↓</a></div>
+      </div>
+    </section>
+    <div class="shell content">
+      <section class="intro">
+        <div><p class="eyebrow dark">BETTER TOGETHER</p><h2>Your network, all in one place.</h2></div>
+        <p>Wherever life has taken you, there’s a place for you here. Catch up with your community and see what’s next.</p>
+      </section>
+      <div class="section-grid">
+        <section class="panel" id="directory">
+          <div class="panel-heading"><div><p class="eyebrow dark">FIND YOUR PEOPLE</p><h2>Alumni directory</h2><p>Meet and reconnect with fellow alumni.</p></div><span class="section-icon" aria-hidden="true">↗</span></div>
+          <form data-resource="alumni">
+            <div class="form-grid"><label>Name<input name="name" maxlength="100" required placeholder="Your full name"></label><label>Graduation year<input name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="e.g. 2018"></label><label>Field or role<input name="field" maxlength="100" required placeholder="e.g. Product design"></label><label>Location<input name="location" maxlength="100" required placeholder="City, country"></label></div>
+            <button type="submit">Add to directory <span aria-hidden="true">→</span></button><p class="form-status" role="status"></p>
+          </form>
+          <div class="list-heading"><h3>Our alumni</h3><span>THE NETWORK</span></div>
+          <label class="search-label">Search alumni<input id="search" type="search" placeholder="Search by name, year, field, or location"></label>
+          <div id="alumni-list" class="entries" aria-live="polite"></div>
+        </section>
+        <section class="panel" id="updates">
+          <div class="panel-heading"><div><p class="eyebrow dark">WHAT’S NEW</p><h2>Alumni updates</h2><p>Share a milestone, memory, or announcement.</p></div><span class="section-icon" aria-hidden="true">✳</span></div>
+          <form data-resource="updates">
+            <label>Your name<input name="author" maxlength="100" required placeholder="Your name"></label>
+            <label>Your update<textarea name="content" maxlength="1000" required placeholder="What have you been up to?"></textarea></label>
+            <button type="submit">Share update <span aria-hidden="true">→</span></button><p class="form-status" role="status"></p>
+          </form>
+          <div class="list-heading"><h3>Latest updates</h3><span>FROM THE COMMUNITY</span></div>
+          <div id="updates-list" class="entries" aria-live="polite"></div>
+        </section>
+        <section class="panel" id="community">
+          <div class="panel-heading"><div><p class="eyebrow dark">STAY IN TOUCH</p><h2>Community board</h2><p>Start a conversation with the community.</p></div><span class="section-icon" aria-hidden="true">✉</span></div>
+          <form data-resource="messages">
+            <label>Your name<input name="author" maxlength="100" required placeholder="Your name"></label>
+            <label>Message<textarea name="content" maxlength="1000" required placeholder="Say hello or ask a question"></textarea></label>
+            <button type="submit">Post message <span aria-hidden="true">→</span></button><p class="form-status" role="status"></p>
+          </form>
+          <div class="list-heading"><h3>Conversation</h3><span>COMMUNITY BOARD</span></div>
+          <div id="messages-list" class="entries" aria-live="polite"></div>
+        </section>
+        <section class="panel" id="jobs">
+          <div class="panel-heading"><div><p class="eyebrow dark">WHAT’S NEXT</p><h2>Career opportunities</h2><p>Discover and share opportunities with alumni.</p></div><span class="section-icon" aria-hidden="true">↗</span></div>
+          <form data-resource="jobs">
+            <div class="form-grid"><label>Job title<input name="title" maxlength="100" required placeholder="e.g. Software engineer"></label><label>Company<input name="company" maxlength="100" required placeholder="Company name"></label><label>Location<input name="location" maxlength="100" required placeholder="City or remote"></label><label>Job link<input name="url" type="url" maxlength="500" required placeholder="https://..."></label></div>
+            <button type="submit">Share opportunity <span aria-hidden="true">→</span></button><p class="form-status" role="status"></p>
+          </form>
+          <div class="list-heading"><h3>Open opportunities</h3><span>EXPLORE JOBS</span></div>
+          <div id="jobs-list" class="entries" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><div class="shell footer-inner"><span class="brand">Alumni<span class="brand-accent">Portal</span></span><span>Good connections last a lifetime.</span></div></footer>
+</body>
+</html>
